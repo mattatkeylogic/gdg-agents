@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@source "../public/**/*.{html,js}";
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --color-surface: #f6f7f9;
+  --color-ink: #1c1e21;
+  --color-brand: #0b6bcb;
+  --color-line: #e3e5e8;
+  --color-head: #eef0f3;
+  --container-orders: 1100px;
+}

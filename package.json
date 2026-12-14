@@ -1,0 +1,27 @@
+{
+  "name": "gdg-agents-demo",
+  "version": "1.0.0",
+  "description": "Tiny orders app for a Claude Code subagent demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "npm run css && node server.js",
+    "dev": "npm run css && node --watch server.js",
+    "dev:log": "npm run css && node server.js 2>&1 | tee server.log",
+    "seed": "node seed.js",
+    "css": "tailwindcss -i ./src/input.css -o ./public/style.css",
+    "css:watch": "tailwindcss -i ./src/input.css -o ./public/style.css --watch"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

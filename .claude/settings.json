@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(sqlite3 *)",
+      "Bash(curl *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Read(./server.log)",
+      "Bash(gh issue *)",
+      "Bash(gh pr *)",
+      "Bash(gh label *)",
+      "Bash(gh auth status)",
+      "Bash(gh repo view *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git switch -c fix/*)",
+      "Bash(git checkout -b fix/*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push -u origin fix/*)",
+      "Bash(git push origin fix/*)"
+    ],
+    "deny": [
+      "Bash(git push origin main*)",
+      "Bash(git push --force*)",
+      "Bash(gh pr merge *)"
+    ]
+  }
+}
