@@ -31,3 +31,4 @@ Tiny orders app for a Claude Code subagent demo. Keep it small and readable.
 
 ## Git
 - Commit and push only on `fix/*` branches, and only while working an issue. Never commit to main, never force-push, never merge PRs; the user merges.
+- `.claude/settings.json` allows only commits, new `fix/*` branches, pushes to `fix/*`, opening PRs, and filing or commenting on issues. Pushing to main, force-push, merge, close and delete are denied; the user does those.
