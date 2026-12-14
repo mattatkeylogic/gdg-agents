@@ -8,7 +8,7 @@ Tickets are GitHub issues in the current repo, made with `gh issue create`. Neve
 
 1. Check `gh auth status` and `gh repo view --json nameWithOwner`. If either fails, stop and report.
 2. Run `gh issue list --state open` first; do not duplicate an existing issue.
-3. One problem = one issue. Pick the owner: `sqlite-optimizer` (slow SQLite queries), `log-reader` (errors in the logs), `ui-designer` (layout, states, mobile), or `builder` (general code).
+3. One problem = one issue. Pick the owner: `sqlite-optimizer` (slow SQLite queries), `log-reader` (errors in the logs), `ui-designer` (layout, overlap, contrast), or `builder` (general code).
 4. Make sure the label exists: `gh label create "owner:<agent>" --force`.
 5. Create it: `gh issue create --title "<imperative, under 70 chars>" --label "owner:<agent>" --body "<body>"`.
 
