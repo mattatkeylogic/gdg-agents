@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npm run css && node server.js",
     "dev": "npm run css && node --watch server.js",
-    "dev:log": "npm run css && node server.js 2>&1 | tee server.log",
+    "dev:log": "npm run css && node server.js",
     "seed": "node seed.js",
     "css": "tailwindcss -i ./src/input.css -o ./public/style.css",
     "css:watch": "tailwindcss -i ./src/input.css -o ./public/style.css --watch"

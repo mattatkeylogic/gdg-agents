@@ -5,11 +5,12 @@ Tiny orders app for a Claude Code subagent demo. Keep it small and readable.
 - Node 22+, Express, better-sqlite3 (SQLite), Tailwind v4 (CLI build), plain HTML/JS in `public/` (no framework)
 - CSS source: `src/input.css` (theme tokens in `@theme`) builds to `public/style.css` (generated, gitignored)
 - DB file: `./data/orders.db` (created by `npm run seed`, or on first start if missing)
-- Logs: one JSON line per request; errors print a stack trace. `npm run dev:log` writes them to `./server.log`
+- Logs: one JSON line per request; errors print a stack trace. The server always appends them to `./server.log` (and prints them), however it is started
+- DB tables: `orders` (50k rows; `notes` is NULL on every 5th order) and `order_items` (~4.3M rows, no index on `order_id`)
 
 ## Commands
 - Install: `npm install`
-- Seed (50k rows, deterministic, wipes db): `npm run seed`
+- Seed (50k orders + ~4.3M order items, deterministic, wipes db, ~2s): `npm run seed`
 - Run (demo default): `npm run dev:log` (builds CSS first) then http://localhost:3001
 - Rebuild CSS after changing classes: `npm run css` (or `npm run css:watch`)
 

@@ -38,10 +38,28 @@ async function load(customer) {
   render(await res.json());
 }
 
+const errorBox = document.getElementById('error');
+
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.classList.remove('hidden');
+}
+
+function clearError() {
+  errorBox.textContent = '';
+  errorBox.classList.add('hidden');
+}
+
 async function showSummary(id) {
+  clearError();
   const res = await fetch('/api/orders/' + id + '/summary');
+  if (!res.ok) {
+    summary.textContent = '';
+    showError('Error ' + res.status + ': could not load the summary for order ' + id + '.');
+    return;
+  }
   const data = await res.json();
-  summary.textContent = res.ok ? data.summary : 'Could not load summary for order ' + id;
+  summary.textContent = data.summary;
 }
 
 form.addEventListener('submit', (e) => {

@@ -3,9 +3,10 @@ const path = require('path');
 const express = require('express');
 const { DB_PATH, openDb } = require('./db');
 const { seed } = require('./seed');
+const log = require('./log');
 
 if (!fs.existsSync(DB_PATH)) {
-  console.log(JSON.stringify({ level: 'info', msg: 'db missing, seeding', path: DB_PATH }));
+  log.info(JSON.stringify({ level: 'info', msg: 'db missing, seeding', path: DB_PATH }));
   seed(DB_PATH);
 }
 
@@ -15,7 +16,7 @@ const app = express();
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
-    console.log(
+    log.info(
       JSON.stringify({
         level: 'info',
         msg: 'request',
@@ -38,9 +39,23 @@ app.get('/api/orders', (req, res) => {
   const rows = customer
     ? db.prepare('SELECT * FROM orders WHERE customer LIKE ? ORDER BY id DESC LIMIT 100').all('%' + customer + '%')
     : db.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 50').all();
-  const countFor = db.prepare('SELECT COUNT(*) AS n FROM orders WHERE customer = ?');
-  for (const row of rows) {
-    row.customer_orders = countFor.get(row.customer).n;
+  if (customer) {
+    const itemsFor = db.prepare(
+      'SELECT COUNT(*) AS n FROM order_items WHERE order_id IN (SELECT id FROM orders WHERE customer = ?)'
+    );
+    for (const row of rows) {
+      row.customer_orders = itemsFor.get(row.customer).n;
+    }
+  } else {
+    const counts = db
+      .prepare(
+        'SELECT o.customer AS customer, COUNT(*) AS n FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer'
+      )
+      .all();
+    const byCustomer = new Map(counts.map((c) => [c.customer, c.n]));
+    for (const row of rows) {
+      row.customer_orders = byCustomer.get(row.customer) || 0;
+    }
   }
   res.json(rows);
 });
@@ -56,12 +71,12 @@ app.get('/api/orders/:id/summary', (req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error(JSON.stringify({ level: 'error', msg: 'unhandled error', method: req.method, path: req.originalUrl }));
-  console.error(err.stack);
+  log.error(JSON.stringify({ level: 'error', msg: 'unhandled error', method: req.method, path: req.originalUrl }));
+  log.error(err.stack);
   res.status(500).json({ error: 'internal error' });
 });
 
 const port = process.env.PORT || 3001;
 app.listen(port, '0.0.0.0', () => {
-  console.log(JSON.stringify({ level: 'info', msg: 'listening', port: Number(port), db: DB_PATH }));
+  log.info(JSON.stringify({ level: 'info', msg: 'listening', port: Number(port), db: DB_PATH }));
 });
