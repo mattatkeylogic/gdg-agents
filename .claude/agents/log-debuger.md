@@ -1,6 +1,6 @@
 ---
-name: log-reader
-description: Reads the local server.log, groups errors, finds stack traces, reports file:line, cause and suggested fix. Use when an endpoint returns an error or the app misbehaves.
+name: log-debuger
+description: Reads the local server.log, groups errors, finds stack traces, reports file:line, cause and suggested fix. Use when an endpoint returns an error or the app misbehaves. If fix is small, implement, or else handoff to appropriate agent
 model: haiku
 tools: Read, Grep, Bash, Edit
 ---
