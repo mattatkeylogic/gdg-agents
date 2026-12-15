@@ -64,5 +64,27 @@
       "Bash(git branch -d *)",
       "Bash(git clean*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Session started: $(date)\" >> .claude/session.log"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Session closed: $(date)\" >> .claude/session.log"
+          }
+        ]
+      }
+    ]
   }
 }
