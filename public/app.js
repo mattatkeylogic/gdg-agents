@@ -5,7 +5,7 @@ const summary = document.getElementById('summary');
 
 function cell(text) {
   const td = document.createElement('td');
-  td.className = 'overflow-visible border-b border-line px-1 py-2 text-left whitespace-nowrap';
+  td.className = 'border-b border-line px-2 py-2 text-left break-words';
   td.textContent = text == null ? '' : text;
   return td;
 }
@@ -24,7 +24,7 @@ function render(orders) {
     tr.appendChild(cell(o.customer_orders));
     const td = cell('');
     const btn = document.createElement('button');
-    btn.className = 'cursor-pointer rounded border border-ghost bg-white px-1.5 py-0.5 text-xs text-ghost';
+    btn.className = 'cursor-pointer rounded border border-brand bg-white px-1.5 py-0.5 text-xs text-brand';
     btn.textContent = 'Summary';
     btn.onclick = () => showSummary(o.id);
     td.appendChild(btn);
