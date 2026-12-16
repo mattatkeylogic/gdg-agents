@@ -5,13 +5,27 @@ const summary = document.getElementById('summary');
 
 function cell(text) {
   const td = document.createElement('td');
-  td.className = 'overflow-visible border-b border-line px-1 py-2 text-left whitespace-nowrap';
+  td.className = 'border-b border-line px-3 py-2 text-left whitespace-nowrap';
   td.textContent = text == null ? '' : text;
   return td;
 }
 
+function message(text) {
+  rows.innerHTML = '';
+  const tr = document.createElement('tr');
+  const td = cell(text);
+  td.colSpan = 9;
+  td.className += ' text-center text-ink/70';
+  tr.appendChild(td);
+  rows.appendChild(tr);
+}
+
 function render(orders) {
   rows.innerHTML = '';
+  if (orders.length === 0) {
+    message('No orders found.');
+    return;
+  }
   for (const o of orders) {
     const tr = document.createElement('tr');
     tr.appendChild(cell(o.id));
@@ -24,7 +38,7 @@ function render(orders) {
     tr.appendChild(cell(o.customer_orders));
     const td = cell('');
     const btn = document.createElement('button');
-    btn.className = 'cursor-pointer rounded border border-ghost bg-white px-1.5 py-0.5 text-xs text-ghost';
+    btn.className = 'cursor-pointer rounded border border-brand bg-white px-2 py-1 text-xs font-semibold text-brand hover:bg-brand hover:text-white';
     btn.textContent = 'Summary';
     btn.onclick = () => showSummary(o.id);
     td.appendChild(btn);
@@ -34,7 +48,14 @@ function render(orders) {
 }
 
 async function load(customer) {
+  clearError();
+  message('Loading orders...');
   const res = await fetch('/api/orders?customer=' + encodeURIComponent(customer));
+  if (!res.ok) {
+    message('');
+    showError('Error ' + res.status + ': could not load orders.');
+    return;
+  }
   render(await res.json());
 }
 
