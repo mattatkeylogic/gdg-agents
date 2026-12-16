@@ -63,7 +63,7 @@ app.get('/api/orders', (req, res) => {
 app.get('/api/orders/:id/summary', (req, res) => {
   const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id);
   if (!order) return res.status(404).json({ error: 'not found' });
-  const note = order.notes.trim().slice(0, 80);
+  const note = (order.notes || '').trim().slice(0, 80);
   res.json({
     id: order.id,
     summary: order.customer + ' ordered ' + order.product + ' for $' + order.amount.toFixed(2) + ' (' + order.status + '). Note: ' + note,
