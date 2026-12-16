@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
+const { ensureIndexes } = require('./db');
 
 const FIRST = ['Ava','Liam','Noah','Emma','Olivia','Ethan','Mia','Lucas','Zoe','Owen','Nora','Jack','Ella','Leo','Chloe','Ryan','Ruby','Eli','Maya','Sam','Ivy','Max','Lily','Finn','Aria','Theo','Hana','Omar','Priya','Kai','Sofia','Dev','Anna','Marc','Tess','Jon','Lena','Paul','Rosa','Ian'];
 const LAST = ['Smith','Brown','Tremblay','Roy','Wilson','Martin','Singh','Chen','Patel','Lee','Gagnon','Clark','Young','King','Scott','Green','Baker','Adams','Hill','Moore','Reid','Ross','Cook','Bell','Ward','Fox','Lowe','Nash','Park','Khan','Diaz','Cruz','Wong','Shaw','Hunt','Kerr','Webb','Dunn','Rowe','Vega','Lam','Ng','Ali','Cole','Page','Pace','Hart','Dean','Todd','Beck'];
@@ -55,6 +56,7 @@ function seed(dbPath, count = 50000) {
     }
   }
   db.exec('COMMIT');
+  ensureIndexes(db);
   db.close();
   return count;
 }
